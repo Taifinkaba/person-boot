@@ -1,9 +1,7 @@
 package com.pluralsight.personboot2;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,12 +22,12 @@ public class PersonController {
         return "hello world";
     }
 
-    @GetMapping("/person")
+    @GetMapping("/api/persons")
     public List<Person> getAllPeople(){
         return this.repository.findAll();
     }
 
-    @GetMapping("/person/{id}")
+    @GetMapping("/api/persons/{id}")
     public Person getPersonById(@PathVariable Long id){
         Optional<Person> optionalPerson = this.repository.findById(id);
 
@@ -39,6 +37,19 @@ public class PersonController {
             return null;
         }
     }
+
+    @PostMapping("/api/persons")
+    public Person createPerson(@RequestBody Person person){
+       return this.repository.save(person);
+    }
+
+    @DeleteMapping("/api/persons/{id}")
+    public void deletePersonById(@PathVariable Long id){
+        this.repository.deleteById(id);
+    }
+
+
+
 
 
 //    @GetMapping("/person")
