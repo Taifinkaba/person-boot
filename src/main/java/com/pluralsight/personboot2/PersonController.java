@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class PersonController {
 
+    public PersonController(){
+
+    }
     @GetMapping("/greeting")
     public String greet(){
         return "hello world";

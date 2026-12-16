@@ -8,6 +8,7 @@ public class PersonBoot2Application {
 
     public static void main(String[] args) {
         SpringApplication.run(PersonBoot2Application.class, args);
+
     }
 
 }
