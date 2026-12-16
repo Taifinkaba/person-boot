@@ -1,27 +1,54 @@
 package com.pluralsight.personboot2;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class PersonController {
 
-    public PersonController(){
+    PersonRepository repository;
+
+    @Autowired
+    public PersonController(PersonRepository repository){
+        this.repository = repository;
 
     }
+
     @GetMapping("/greeting")
     public String greet(){
         return "hello world";
     }
 
     @GetMapping("/person")
-    public Person getPerson(){
-        Person p = new Person();
-        p.setName("Tai");
-        p.setAge(26);
-
-        return p;
+    public List<Person> getAllPeople(){
+        return this.repository.findAll();
     }
+
+    @GetMapping("/person/{id}")
+    public Person getPersonById(@PathVariable Long id){
+        Optional<Person> optionalPerson = this.repository.findById(id);
+
+        if(optionalPerson.isPresent()){
+            return optionalPerson.get();
+        } else {
+            return null;
+        }
+    }
+
+
+//    @GetMapping("/person")
+//    public Person getPerson(){
+//        Person p = new Person();
+//        p.setName("Tai");
+//        p.setAge(26);
+//
+//        return p;
+//    }
 
 
 
