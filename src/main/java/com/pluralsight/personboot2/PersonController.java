@@ -1,6 +1,7 @@
 package com.pluralsight.personboot2;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -46,6 +47,12 @@ public class PersonController {
     @DeleteMapping("/api/persons/{id}")
     public void deletePersonById(@PathVariable Long id){
         this.repository.deleteById(id);
+    }
+
+    @PutMapping("/api/persons/{id}")
+    public ResponseEntity<Person> updatePersonById(@RequestBody Person person, @PathVariable Long id){
+        Person originalPerson = this.repository.findById(id).orElse(null);
+        throw new RuntimeException("Not implemented yet... pleeb");
     }
 
 
